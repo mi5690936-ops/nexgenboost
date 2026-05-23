@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="google-site-verification" content="c11M19PEFDOuNDjjKOcWwf4-eFeZ5HmRViRQpGMg1tg" />" />
+    
+    <title>NexGenBoost</title>    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Hind Siliguri', 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e1b4b, #311042);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 650px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 35px 25px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo-img {
+            max-width: 140px;
+            height: auto;
+            margin-bottom: 15px;
+            border-radius: 15px;
+            filter: drop-shadow(0 0 15px rgba(168, 85, 247, 0.5));
+        }
+        h1 {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #ff007f, #a855f7, #00f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        .tagline {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+        .services-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .service-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px 20px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateX(5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .offer-card {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 0, 127, 0.15));
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.1);
+            animation: pulseGlow 2s infinite alternate;
+        }
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.1); border-color: rgba(255, 215, 0, 0.3); }
+            100% { box-shadow: 0 0 20px rgba(255, 0, 127, 0.3); border-color: rgba(255, 0, 127, 0.5); }
+        }
+
+        .service-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+        .icon {
+            font-size: 1.8rem;
+            width: 40px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .fb-color { color: #1877f2; }
+        .ig-color { color: #e1306c; }
+        .tt-color { color: #fe2c55; }
+        .yt-color { color: #ff0000; }
+        .boost-color { color: #00f2fe; }
+        .offer-color { color: #ffd700; }
+        
+        .service-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: left;
+        }
+        .order-btn {
+            background: linear-gradient(45deg, #a855f7, #ff007f);
+            color: white;
+            padding: 8px 18px;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: opacity 0.2s;
+            cursor: pointer;
+            border: none;
+            flex-shrink: 0;
+            margin-left: 10px;
+        }
+        .order-btn:hover {
+            opacity: 0.9;
+        }
+        
+        .offer-btn {
+            background: linear-gradient(45deg, #ff007f, #ffd700);
+            color: #000000;
+        }
+        
+        .contact-btn {
+            display: inline-block;
+            width: 100%;
+            background: transparent;
+            padding: 12px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .wa-btn {
+            border: 2px solid #25d366;
+            color: #25d366;
+        }
+        .wa-btn:hover {
+            background: #25d366;
+            color: white;
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.4);
+        }
+        
+        .fb-btn {
+            border: 2px solid #1877f2;
+            color: #1877f2;
+            margin-bottom: 20px; /* নোটিশের থেকে দূরত্ব তৈরি করার জন্য মার্জিন বাড়ানো হয়েছে */
+        }
+        .fb-btn:hover {
+            background: #1877f2;
+            color: white;
+            box-shadow: 0 0 15px rgba(24, 119, 242, 0.4);
+        }
+
+        /* মেইন স্ক্রিনের নিচের জন্য নতুন নোটিশ বক্স স্টাইল */
+        .main-notice-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+            border-left: 4px solid #ff007f;
+            padding: 18px;
+            border-radius: 14px;
+            text-align: left;
+            margin-top: 10px;
+        }
+        .main-notice-box h4 {
+            color: #ff007f;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .main-notice-box p {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .footer-credit {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-top: auto;
+            padding: 20px 0 10px 0;
+            letter-spacing: 0.5px;
+        }
+        .footer-credit span {
+            font-weight: 700;
+            background: linear-gradient(45deg, #00f2fe, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Modal Settings */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(15px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-box {
+            max-width: 500px;
+            width: 90%;
+            background: rgba(30, 27, 75, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 35px 20px 25px 20px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+            position: relative;
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .modal-overlay.active .modal-box {
+            transform: scale(1);
+        }
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #e2e8f0;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            padding-right: 20px;
+        }
+        .modal-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .option-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 14px 20px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        /* Modals Hover Effects */
+        .fb-modal-hover:hover { background: linear-gradient(45deg, #1877f2, #a855f7); transform: translateX(3px); }
+        .ig-modal-options .option-item:hover { background: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7); transform: translateX(3px); }
+        .tt-modal-options .option-item:hover { background: linear-gradient(45deg, #00f2fe, #fe2c55, #000000); transform: translateX(3px); }
+        .yt-modal-options .option-item:hover { background: linear-gradient(45deg, #ff0000, #991b1b); transform: translateX(3px); }
+        .boost-modal-options .option-item:hover { background: linear-gradient(45deg, #1877f2, #ff0000); transform: translateX(3px); }
+        .offer-modal-options .option-item:hover { background: linear-gradient(45deg, #ff007f, #ffd700); color: #000000; transform: translateX(3px); }
+
+        .offer-item-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: left;
+            flex: 1;
+        }
+        
+        .bullet-dot {
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.2s;
+            z-index: 10;
+        }
+        .close-modal:hover {
+            color: #ff007f;
+        }
+        .notice-box {
+            background: rgba(239, 68, 68, 0.15); 
+            border: 1px solid #ef4444; 
+            color: #fca5a5; 
+            padding: 10px; 
+            border-radius: 12px; 
+            margin-bottom: 15px; 
+            font-size: 0.9rem; 
+            font-weight: bold; 
+            text-align: center;
+        }
+
+        /* Responsive UI Adjustments */
+        @media (max-width: 480px) {
+            body { padding: 20px 10px; }
+            .container { padding: 25px 15px; }
+            h1 { font-size: 2rem; }
+            .service-card { padding: 12px 15px; }
+            .service-name { font-size: 0.95rem; }
+            .order-btn { padding: 6px 14px; font-size: 0.8rem; }
+            .option-item { padding: 12px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="31546.jpg" alt="NEX GEN BOOST Logo" class="logo-img">
+        
+        <h1>NEX GEN BOOST</h1>
+        <p class="tagline">সোশ্যাল মিডিয়া বুস্টিং এবং মার্কেটিং সল্যুশন</p>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-info">
+                    <i class="fab fa-facebook icon fb-color"></i>
+                    <div class="service-name">ফেসবুক ফলোয়ার ও লাইক সার্ভিস</div>
+                </div>
+                <button onclick="openModal('fbModal')" class="order-btn">অর্ডার করুন</button>
+            </div>
+
+            <div class="service-card">
+                <div class="service-info">
+                    <i class="fab fa-instagram icon ig-color"></i>
+                    <div class="service-name">ইনস্টাগ্রাম ফলোয়ার, লাইক ও ভিউ</div>
+                </div>
+                <button onclick="openModal('igModal')" class="order-btn">অর্ডার করুন</button>
+            </div>
+
+            <div class="service-card">
+                <div class="service-info">
+                    <i class="fab fa-tiktok icon tt-color"></i>
+                    <div class="service-name">টিকটক ফলোয়ার ও ভিডিও ভিউজ</div>
+                </div>
+                <button onclick="openModal('ttModal')" class="order-btn">অর্ডার করুন</button>
+            </div>
+
+            <div class="service-card">
+                <div class="service-info">
+                    <i class="fab fa-youtube icon yt-color"></i>
+                    <div class="service-name">ইউটিউব সাবস্ক্রাইবার ও ওয়াচটাইম</div>
+                </div>
+                <button onclick="openModal('ytModal')" class="order-btn">অর্ডার করুন</button>
+            </div>
+
+            <div class="service-card">
+                <div class="service-info">
+                    <i class="fas fa-rocket icon boost-color"></i>
+                    <div class="service-name">ইউটিউব ও ফেসবুক ভিডিও বুস্ট</div>
+                </div>
+                <button onclick="openModal('boostModal')" class="order-btn">অর্ডার করুন</button>
+            </div>
+
+            <div class="service-card offer-card">
+                <div class="service-info">
+                    <i class="fas fa-gift icon offer-color"></i>
+                    <div class="service-name" style="color: #ffd700;">আজকের অফার সার্ভিস (ধামাকা ডিসকাউন্ট)</div>
+                </div>
+                <button onclick="openModal('mainOfferModal')" class="order-btn offer-btn">অর্ডার করুন</button>
+            </div>
+        </div>
+        
+        <a href="https://wa.me/8801794034541" target="_blank" class="contact-btn wa-btn"><i class="fab fa-whatsapp"></i> হোয়াটসঅ্যাপে যোগাযোগ করুন</a>
+        <a href="https://www.facebook.com/share/1BZCX9qXPi/" target="_blank" class="contact-btn fb-btn"><i class="fab fa-facebook-f"></i> ফেসবুকে যোগাযোগ করুন</a>
+        
+        <div class="main-notice-box">
+            <h4><i class="fas fa-exclamation-circle"></i> Notice</h4>
+            <p>
+                প্রিয় গ্রাহক,<br>
+                আপনার অর্ডারটি সফলভাবে প্রক্রিয়াকরণে ২৪-৭২ ঘন্টা সময় নিতে পারে। যদি ৪৮ ঘন্টা অতিবাহিত হওয়ার পরও আপনার অর্ডার রান না হয়,তাহলে দয়া করে আমাদের জানাবেন। আমরা দ্রুত আপনার সমস্যার সমাধানে ব্যবস্থা গ্রহণ করব।<br><br>
+                আপনার অর্ডার আইডি দিয়ে বিস্তারিত জানালে আমরা দ্রুত প্রয়োজনীয় পদক্ষেপ গ্রহণ করতে সক্ষম হবো।অনুগ্রহ করে ৭২ ঘন্টা সম্পূর্ণ হওয়ার পর পুর্নরায় রিপোর্ট করবেন।
+            </p>
+        </div>
+    </div>
+
+    <div id="fbModal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal('fbModal')"><i class="fas fa-times"></i></button>
+            <div class="modal-title">স্যার/ম্যাডাম, আপনি ফেসবুকে কোন সার্ভিসটা নিবেন তা সিলেক্ট করুন 😇</div>
+            <div class="modal-options">
+                <div onclick="switchModal('fbModal', 'fbBotModal')" class="option-item fb-modal-hover">
+                    <span>👤 বট/Bot সার্ভিস</span>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="switchModal('fbModal', 'fbActiveModal')" class="option-item fb-modal-hover">
+                    <span>👤 একটিভ/Active সার্ভিস</span>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="switchModal('fbModal', 'fbBangladeshiModal')" class="option-item fb-modal-hover">
+                    <span>👤 বাংলাদেশী/Bangladeshi সার্ভিস</span>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('Facebook: Indian Service')" class="option-item fb-modal-hover">
+                    <span>👤 ইন্ডিয়ার/Indian সার্ভিস</span>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="fbBotModal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal('fbBotModal')"><i class="fas fa-times"></i></button>
+            <div class="modal-title" style="color: #1877f2;">🤖 ফেসবুক বট সার্ভিস প্রাইস লিস্ট</div>
+            <div class="modal-options">
+                <div onclick="redirectToWhatsApp('FB Bot: 100 Followers - 6 TK')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>100 ফলোয়ার মাত্র - 6 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('FB Bot: 500 Followers - 25 TK')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>500 ফলোয়ার মাত্র - 25 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('FB Bot: 1000 Followers - 48 TK')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>1000 ফলোয়ার মাত্র - 48 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('FB Bot: 5000 Followers - 170 TK')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>5000 ফলোয়ার মাত্র - 170 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('FB Bot: 10000 Followers - 338 TK')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>10000 ফলোয়ার মাত্র - 338 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('FB Bot: 20 Reacts - 2 TK')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>20 টা 👍❤️🥰🤣😲😡 - 2 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('FB Bot: 40 Reacts - 4 TK')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>40 টা 👍❤️🥰🤣😲😡 - 4 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('FB Bot: 100 Reacts - 10 TK')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>100 টা 👍❤️🥰🤣😲😡 - 10 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('FB Bot: 1000 Reacts - 98 TK')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>1000 টা 👍❤️🥰🤣😲😡 - 98 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('FB Bot: Comment, Share or Others')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>কমেন্ট, শেয়ার, অন্যান্য</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="fbActiveModal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal('fbActiveModal')"><i class="fas fa-times"></i></button>
+            <div class="modal-title" style="color: #00f2fe;">⚡ ফেসবুক একটিভ সার্ভিস প্রাইস লিস্ট</div>
+            <div class="modal-options">
+                <div onclick="redirectToWhatsApp('FB Active: 100 Followers - 6 TK')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>100 ফলোয়ার মাত্র - 6 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('FB Active: 500 Followers - 28 TK')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>500 ফলোয়ার মাত্র - 28 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('FB Active: 1000 Followers - 50 TK')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>1000 ফলোয়ার মাত্র - 50 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('FB Active: 5000 Followers - 168 TK')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>5000 ফলোয়ার মাত্র - 168 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('FB Active: 10000 Followers - 298 TK')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>10000 ফলোয়ার মাত্র - 298 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('FB Active: 100 Reacts - 10 TK')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>100 টা 👍❤️🥰🤣😲😡 - 10 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('FB Active: 500 Reacts - 38 TK')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>500 টা 👍❤️🥰🤣😲😡 - 38 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('FB Active: 1000 Reacts - 73 TK')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>1000 টা 👍❤️🥰🤣😲😡 - 73 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('FB Active: Comment, Share or Others')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>কমেন্ট, শেয়ার, অন্যান্য</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="fbBangladeshiModal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal('fbBangladeshiModal')"><i class="fas fa-times"></i></button>
+            <div class="modal-title" style="color: #22c55e;">💚 ফেসবুক বাংলাদেশী সার্ভিস প্রাইস লিস্ট</div>
+            <div class="modal-options">
+                <div onclick="redirectToWhatsApp('FB Bangladeshi: 500 Followers - 53 TK')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>500 ফলোয়ার মাত্র - 53 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('FB Bangladeshi: 1000 Followers - 106 TK')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>1000 ফলোয়ার মাত্র - 106 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('FB Bangladeshi: 5000 Followers - 510 TK')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>5000 ফলোয়ার মাত্র - 510 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('FB Bangladeshi: 10000 Followers - 1005 TK')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>10000 ফলোয়ার মাত্র - 1005 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('FB Bangladeshi: 20000 Followers - 2000 TK')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>20000 ফলোয়ার মাত্র - 2000 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('FB Bangladeshi: 500 Reacts - 90 TK')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>500 টা 👍❤️🥰🤣😲😡 - 90 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('FB Bangladeshi: 1000 Reacts - 175 TK')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>1000 টা 👍❤️🥰🤣😲😡 - 175 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('FB Bangladeshi: Comment, Share or Others')" class="option-item fb-modal-hover">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>কমেন্ট, শেয়ার, অন্যান্য</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="mainOfferModal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal('mainOfferModal')"><i class="fas fa-times"></i></button>
+            <div class="modal-title" style="color: #ffd700;">🎁 আজকের ধামাকা অফার! নিচের যেকোনো একটি সোশ্যাল মিডিয়া সিলেক্ট করুন:</div>
+            <div class="modal-options offer-modal-options">
+                <div onclick="switchModal('mainOfferModal', 'fbOfferModal')" class="option-item">
+                    <span>👤 ফেসবুক</span>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px; background: #1877f2;">অর্ডার করুন</span>
+                </div>
+                <div onclick="switchModal('mainOfferModal', 'ttOfferModal')" class="option-item">
+                    <span>👤 টিকটক</span>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px; background: #fe2c55;">অর্ডার করুন</span>
+                </div>
+                <div onclick="switchModal('mainOfferModal', 'igOfferModal')" class="option-item">
+                    <span>👤 ইনস্টাগ্রাম</span>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px; background: #e1306c;">অর্ডার করুন</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="fbOfferModal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal('fbOfferModal')"><i class="fas fa-times"></i></button>
+            <div class="modal-title" style="color: #1877f2;">🔵 ফেসবুক স্পেশাল অফার প্রাইস লিস্ট</div>
+            <div class="modal-options">
+                <div onclick="redirectToWhatsApp('Facebook Offer: 1K Active Followers - 20 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">🔵</span><span>1 হাজার একটিভ ফলোয়ার মাত্র - 20 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('Facebook Offer: 5K Active Followers - 95 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">🔵</span><span>5 হাজার একটিভ ফলোয়ার মাত্র - 95 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('Facebook Offer: 200 Reacts - 15 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">🔵</span><span>200 শত রিয়েক্ট মাত্র - 15 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="ttOfferModal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal('ttOfferModal')"><i class="fas fa-times"></i></button>
+            <div class="modal-title" style="color: #fe2c55;">🎵 টিকটক স্পেশাল অফার প্রাইস লিস্ট</div>
+            <div class="modal-options">
+                <div onclick="redirectToWhatsApp('TikTok Offer: 1K Followers - 198 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">🔵</span><span>1 হাজার ফলোয়ার মাত্র - 198 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('TikTok Offer: 1K Reacts - 7 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">🔵</span><span>1 হাজার রিয়েক্ট মাত্র - 7 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('TikTok Offer: 5K Views - 7 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">🔵</span><span>5 হাজার ভিউ মাত্র - 7 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="igOfferModal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal('igOfferModal')"><i class="fas fa-times"></i></button>
+            <div class="modal-title" style="color: #e1306c;">📸 ইনস্টাগ্রাম স্পেশাল অফার প্রাইস লিস্ট</div>
+            <div class="modal-options">
+                <div onclick="redirectToWhatsApp('Instagram Offer: 1K Real Indian Followers - 45 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">🔵</span><span>1 হাজার রিয়েল ইন্ডিয়ান ফলোয়ার মাত্র - 45 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('Instagram Offer: 500 Reacts - 7 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">🔵</span><span>500 শত রিয়েক্ট মাত্র - 7 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('Instagram Offer: 5K Views - 9 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">🔵</span><span>5 হাজার ভিউ মাত্র - 9 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="igModal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal('igModal')"><i class="fas fa-times"></i></button>
+            <div class="modal-title">স্যার/ম্যাডাম, আপনি ইনস্টাগ্রাম কোন সার্ভিসটা নিবেন তা সিলেক্ট করুন 😇</div>
+            <div class="modal-options ig-modal-options">
+                <div onclick="redirectToWhatsApp('Instagram: Bangladeshi Service')" class="option-item">
+                    <span>👤 বাংলাদেশী/Bangladeshi সার্ভিস</span>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="switchModal('igModal', 'igIndianModal')" class="option-item">
+                    <span>👤 ইন্ডিয়ার/Indian সার্ভিস</span>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="switchModal('igModal', 'igOldAccountModal')" class="option-item">
+                    <span>👤 পুরাতন একাউনট সার্ভিস</span>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="igIndianModal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal('igIndianModal')"><i class="fas fa-times"></i></button>
+            <div class="modal-title" style="color: #ff9933;">🟠 ইনস্টাগ্রাম ইন্ডিয়ান সার্ভিস প্রাইস লিস্ট</div>
+            <div class="notice-box">⚠️ বি.দ্র‍: এই সার্ভিস এ ফলোয়ার কমবে কোন সাপোর্ট দেওয়া হবে না!</div>
+            <div class="modal-options">
+                <div onclick="redirectToWhatsApp('Instagram Indian: 100 Followers - 10 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>100 ফলোয়ার মাত্র - 10 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('Instagram Indian: 200 Followers - 20 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>200 ফলোয়ার মাত্র - 20 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('Instagram Indian: 500 Followers - 48 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>500 ফলোয়ার মাত্র - 48 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('Instagram Indian: 1000 Followers - 92 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>1000 ফলোয়ার মাত্র - 92 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('Instagram Indian: 5000 Followers - 440 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>5000 ফলোয়ার মাত্র - 440 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('Instagram Indian: 10000 Followers - 865 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>10000 ফলোয়ার মাত্র - 865 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('Instagram Indian: 500 Likes - 4 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>500 টা ❤️ - 4 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('Instagram Indian: 500 Post Views - 2 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>500 টা পোস্ট ভিউ - 2 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('Instagram Indian: 100 Comments - 10 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>100 টা কমেন্ট - 10 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="igOldAccountModal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal('igOldAccountModal')"><i class="fas fa-times"></i></button>
+            <div class="modal-title" style="color: #e1306c;">🟤 ইনস্টাগ্রাম পুরাতন একাউন্ট сервис প্রাইস লিস্ট</div>
+            <div class="notice-box">⚠️ বি.দ্র‍: এই সার্ভিস এ ফলোয়ার কমবে!</div>
+            <div class="modal-options">
+                <div onclick="redirectToWhatsApp('IG Old Account: 100 Followers - 9 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>100 ফলোয়ার মাত্র - 9 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('IG Old Account: 200 Followers - 18 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>200 ফলোয়ার মাত্র - 18 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('IG Old Account: 500 Followers - 44 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>500 ফলোয়ার মাত্র - 44 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('IG Old Account: 1000 Followers - 88 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>1000 ফলোয়ার মাত্র - 88 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('IG Old Account: 5000 Followers - 250 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>5000 ফলোয়ার মাত্র - 250 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('IG Old Account: 10000 Followers - 490 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>10000 ফলোয়ার মাত্র - 490 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="ttModal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal('ttModal')"><i class="fas fa-times"></i></button>
+            <div class="modal-title">স্যার/ম্যাডাম, আপনি টিকটক এর কোন সার্ভিসটা নিবেন তা সিলেক্ট করুন 😇</div>
+            <div class="modal-options tt-modal-options">
+                <div onclick="switchModal('ttModal', 'ttFollowerModal')" class="option-item">
+                    <span>👤 ফলোয়ার সার্ভিস</span>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="switchModal('ttModal', 'ttViewModal')" class="option-item">
+                    <span>👤 ভিউ সার্ভিস</span>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="switchModal('ttModal', 'ttLikeCommentModal')" class="option-item">
+                    <span>👤 লাইক ও কমেন্ট সার্ভিস</span>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="ttFollowerModal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal('ttFollowerModal')"><i class="fas fa-times"></i></button>
+            <div class="modal-title" style="color: #fe2c55;">🎵 টিকটক ফলোয়ার সার্ভিস প্রাইস লিস্ট</div>
+            <div class="modal-options">
+                <div onclick="redirectToWhatsApp('TikTok Follower: 100 Followers - 3 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>100 ফলোয়ার মাত্র - 3 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('TikTok Follower: 200 Followers - 6 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>200 ফলোয়ার মাত্র - 6 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('TikTok Follower: 500 Followers - 14 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>500 ফলোয়ার মাত্র - 14 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('TikTok Follower: 1000 Followers - 26 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>1000 ফলোয়ার মাত্র - 26 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('TikTok Follower: 5000 Followers - 95 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>5000 ফলোয়ার মাত্র - 95 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="ttViewModal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal('ttViewModal')"><i class="fas fa-times"></i></button>
+            <div class="modal-title" style="color: #fe2c55;">🎵 টিকটক ভিউ সার্ভিস প্রাইস লিস্ট</div>
+            <div class="modal-options">
+                <div onclick="redirectToWhatsApp('TikTok View: 1000 Views - 3 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>1000 ভিউ মাত্র - 3 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('TikTok View: 2000 Views - 6 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>2000 ভিউ মাত্র - 6 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('TikTok View: 5000 Views - 14 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>5000 ভিউ মাত্র - 14 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('TikTok View: 10000 Views - 26 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>10000 ভিউ মাত্র - 26 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="ttLikeCommentModal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal('ttLikeCommentModal')"><i class="fas fa-times"></i></button>
+            <div class="modal-title" style="color: #fe2c55;">🎵 টিকটক লাইক ও কমেন্ট সার্ভিস প্রাইস লিস্ট</div>
+            <div class="modal-options">
+                <div onclick="redirectToWhatsApp('TikTok Like/Comment: 100 Likes/Comments - 3 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>100 লাইক/কমেন্ট মাত্র - 3 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('TikTok Like/Comment: 200 Likes/Comments - 6 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>200 লাইক/কমেন্ট মাত্র - 6 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('TikTok Like/Comment: 500 Likes/Comments - 14 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>500 লাইক/কমেন্ট মাত্র - 14 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('TikTok Like/Comment: 1000 Likes/Comments - 26 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>1000 লাইক/কমেন্ট মাত্র - 26 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('TikTok Like/Comment: 5000 Likes/Comments - 95 TK')" class="option-item">
+                    <div class="offer-item-content"><span class="bullet-dot">👤</span><span>5000 লাইক/কমেন্ট মাত্র - 95 টাকা</span></div>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="ytModal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal('ytModal')"><i class="fas fa-times"></i></button>
+            <div class="modal-title">স্যার/ম্যাডাম, আপনি ইউটিউব এর কোন সার্ভিসটা নিবেন তা সিলেক্ট করুন 😇</div>
+            <div class="modal-options yt-modal-options">
+                <div onclick="redirectToWhatsApp('YouTube: Like/Dislike')" class="option-item">
+                    <span>👤 Like/Dislike</span>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('YouTube: WatchTime')" class="option-item">
+                    <span>👤 WatchTime</span>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('YouTube: Subscribers')" class="option-item">
+                    <span>👤 Subscribers সার্ভিস</span>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('YouTube: Views')" class="option-item">
+                    <span>👤 View সার্ভিস</span>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('YouTube: Comment')" class="option-item">
+                    <span>👤 Comment</span>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('YouTube: Shorts Views')" class="option-item">
+                    <span>👤 Shorts views</span>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="boostModal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal('boostModal')"><i class="fas fa-times"></i></button>
+            <div class="modal-title">
+                🚀 স্যার/ম্যাডাম, আপনি কোন প্ল্যাটফর্মে ভিডিও বুস্ট করতে চান তা সিলেক্ট করুন 😇
+            </div>
+            <div class="modal-options boost-modal-options">
+                <div onclick="redirectToWhatsApp('Video Boost: Facebook Video Boost')" class="option-item">
+                    <span><i class="fab fa-facebook fb-color"></i> ফেসবুক ভিডিও বুস্ট</span>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('Video Boost: YouTube Video Boost')" class="option-item">
+                    <span><i class="fab fa-youtube yt-color"></i> ইউটিউব ভিডিও বুস্ট</span>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+                <div onclick="redirectToWhatsApp('Video Boost: Facebook Page Boost')" class="option-item">
+                    <span><i class="fas fa-flag fb-color"></i> ফেসবুক পেজ বুস্ট (এ্যাড ক্যাম্পেইন)</span>
+                    <span class="order-btn" style="font-size: 0.8rem; padding: 5px 12px;">অর্ডার করুন</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-credit">
+        This was made by <span>Konock shaha</span>
+    </div>
+
+    <script>
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function switchModal(closeId, openId) {
+            closeModal(closeId);
+            setTimeout(() => { openModal(openId); }, 250);
+        }
+
+        function redirectToWhatsApp(serviceName) {
+            const phoneNumber = "8801794034541";
+            const message = encodeURIComponent(`হ্যালো, আমি আপনার NEX GEN BOOST থেকে এই সার্ভিসটি নিতে চাই: ${serviceName}`);
+            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+        }
+
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal-overlay')) {
+                e.target.classList.remove('active');
+            }
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
